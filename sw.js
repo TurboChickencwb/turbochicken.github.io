@@ -1,5 +1,5 @@
 /* abre rápido e funciona com internet ruim; sempre tenta a versão nova primeiro */
-const V='tc-5';
+const V='tc-6';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['./','config.js','turbo.webp','galo.webp','logo-g.webp','logo-p.webp','manifest.json'])).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const guarda=(q,r)=>{if(r.ok||r.type==='opaque'){const c=r.clone();caches.open(V).then(x=>x.put(q,c)).catch(()=>{})}return r};
