@@ -2113,6 +2113,7 @@ const ILP=[[/^pao/,ilu('<path d="M6 23C6 12 14 7 24 7s18 5 18 16Z" fill="#E19A3F
 [/frango|^galinha/,ilu('<path d="M29 4c9 1 15 8 14 17-1 10-10 15-19 13l-6 4-6-6 4-6C14 15 18 3 29 4Z" fill="#D88A3D"/><path d="M36 7c5 3 8 8 7 14-1 10-10 15-19 13 11-2 17-12 12-27Z" fill="#B76A25"/><path d="m18 38-5 2c1 4-4 6-6 3-4 0-5-5-1-6-2-3 2-7 5-4l3-3Z" fill="#FBF1DF"/><path d="M22 15c1-3 4-5 7-5" stroke="#F3BE80" stroke-width="3" stroke-linecap="round" fill="none"/>')],
 [/^(presunto|bacon|peito|costel|carne seca)/,ilu('<path d="M8 12c9-8 25-7 31 2 6 10 1 24-11 28C14 46 4 37 4 27c0-6 1-12 4-15Z" fill="#F8E3D6"/><path d="M11 15c8-6 20-5 25 2 5 8 1 19-9 22C15 42 8 35 8 27c0-5 1-9 3-12Z" fill="#E88D8B"/><path d="M15 22c5-4 12-4 16 0M14 30c5-3 12-2 16 1" stroke="#F8C9C4" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="23" cy="26" r="3" fill="#F8E3D6"/>')],
 [/^(azeite|oleo|vinagre)/,ilu('<path d="M19 3h10v9c0 3 7 5 7 12v17a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V24c0-7 7-9 7-12Z" fill="#B9A53A"/><path d="M29 12c0 3 7 5 7 12v17a4 4 0 0 1-4 4h-4V14Z" fill="#94832A"/><path d="M19 3h10v6H19Z" fill="#3F5A35"/><rect x="12" y="25" width="24" height="13" fill="#FFFFFF"/><ellipse cx="23" cy="32" rx="5" ry="3.800" fill="#6B8A3A" transform="rotate(-25 23 32)"/><path d="M27 29c2-2 4-2 6-1-1 2-4 3-6 1Z" fill="#4C8A4A"/>')]];
+IL.emb=IL.limp;IL.pao=ILP[0][1];IL.molh=ILP.find(x=>x[0].test('maionese'))[1];IL.limp=ilu('<path d="M17 14h12l2 6v21a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V20Z" fill="#0567A8"/><path d="M27 14h2l2 6v21a3 3 0 0 1-3 3h-2c2-1 2-3 2-5V20Z" fill="#044E80"/><rect x="15" y="25" width="16" height="10" fill="#fff"/><path d="M19 6h9v8h-9Z" fill="#D8141F"/><path d="M28 7h8l2 3h-10Z" fill="#A80F1B"/><path d="M39 9l4-2M39 11h5M39 13l4 2" stroke="#7CC4F5" stroke-width="1.800" stroke-linecap="round"/>');
 const ilI=i=>{const n=norm(i.nome||i.n);return ILP.find(x=>x[0].test(n))?.[1]||IL[i.cat||i.c]||''};
 /* conta-giros: o andamento da compra. Cada item comprado sobe o ponteiro. */
 let giroA=0;function pizza(n,f,px='',c=''){const k=n?f/n:0,p=t=>{const a=(-215+t*250)*Math.PI/180;return[50+Math.cos(a),50+Math.sin(a),Math.cos(a),Math.sin(a)]},A=(a,b,r)=>{const x=p(a),y=p(b);return`M${(50+r*x[2]).toFixed(1)} ${(50+r*x[3]).toFixed(1)}A${r} ${r} 0 ${(b-a)*250>180?1:0} 1 ${(50+r*y[2]).toFixed(1)} ${(50+r*y[3]).toFixed(1)}`};let t='';const q=Math.min(n,14);for(let i=0;i<=q;i++){const x=p(i/q);t+=`<path d="M${50+44*x[2]} ${50+44*x[3]}L${50+36*x[2]} ${50+36*x[3]}" stroke="${i/q>.8?'#FF5A62':'#fff'}" stroke-width="2.500"/>`}
@@ -2129,15 +2130,19 @@ const fq=(q,u)=>u==='kg'&&q>0&&q<1?num(q*1000)+' g':u==='L'&&q>0&&q<1?num(q*1000
 const conv=(q,de,para)=>de===para?q:U[de]&&U[para]&&U[de][7]===U[para][7]?r3(q*U[de][8]/U[para][8]):null;
 
 /* ---------- estoque inicial, tirado do cardápio ---------- */
-const CAT=[['carn','Frango e carnes'],['cong','Congelados e fritura'],['quei','Queijos e frios'],['hort','Hortifrúti'],['merc','Molhos e mercearia'],['bebi','Bebidas'],['limp','Embalagens e limpeza']];
-const SEED={carn:"Filé de frango:kg|Costelinha suína:kg|Bacon em cubos:kg|Bacon fatiado:kg|Calabresa:kg|Carne seca:kg",
-cong:"Óleo de algodão:L|Batata palito:kg|Batata rústica:kg|Onion rings:kg|Polenta palito:kg|Mandioquinha:kg|Bolinho de carne seca:pct|Dadinho de tapioca:kg|Espetinho de provolone:un|Mini churros:pct|Farinha de empanar:kg|Farinha de trigo:kg",
-quei:"Cheddar fatiado:kg|Cheddar cremoso:kg|Cream cheese:kg|Blue cheese:kg|Provolone:kg|Parmesão ralado:kg|Molho quatro queijos:kg|Ovos:dz|Leite:L",
-hort:"Alface americana:un|Tomate:kg|Cebola:kg|Alho:kg|Manjericão:maco|Cheiro-verde:maco|Limão:kg|Pimenta:kg|Abacaxi:un",
-merc:"Pão de hambúrguer:pct|Maionese:kg|Maionese defumada:kg|Maionese verde:kg|Maionese pesto:kg|Ketchup:kg|Mostarda:kg|Barbecue:kg|Mel:kg|Pepper jelly:kg|Pimenta caseira:L|Cebola crispy:kg|Doritos:pct|Doce de leite:kg|Açúcar:kg|Canela:g|Sal:kg|Tempero do frango:kg",
-bebi:"Refrigerante lata:fd|Refrigerante 600 ml:fd|Refrigerante 1 L:fd|Refrigerante 2 L:fd|Água 500 ml:fd|Suco 290 ml:fd|Chá 455 ml:fd|Energético Monster:fd|Cerveja long neck:cx|Cerveja 600 ml:cx|Heineken 600 ml:cx|Chopp Pilsen:L|Chopp de vinho:L|Gelo:sc",
-limp:"Balde P:pct|Balde M:pct|Balde G:pct|Balde GG:pct|Caixinha de porção:pct|Potinho de molho:pct|Papel para bandeja:pct|Sacola de entrega:pct|Guardanapo:pct|Luva descartável:cx|Papel toalha:pct|Detergente:gl|Desengordurante:gl|Saco de lixo:rolo|Gás de cozinha:un"};
-const FIXOS={'Filé de frango':[20,'kg'],'Óleo de algodão':[15,'L'],'Batata palito':[10,'kg'],'Onion rings':[5,'kg'],'Costelinha suína':[5,'kg'],'Pão de hambúrguer':[6,'pct'],'Bacon fatiado':[2,'kg'],'Cheddar fatiado':[2,'kg'],'Cream cheese':[3,'kg'],'Alface americana':[6,'un'],Tomate:[3,'kg'],Barbecue:[3,'kg'],'Farinha de empanar':[10,'kg'],Maionese:[3,'kg'],'Refrigerante lata':[4,'fd'],'Chopp Pilsen':[50,'L'],'Balde M':[2,'pct'],'Potinho de molho':[4,'pct'],Guardanapo:[4,'pct']};
+const CAT=[['cong','Congelados e porções'],['carn','Frios, carnes e laticínios'],['pao','Pães e gelo'],['molh','Molhos e maioneses'],['hort','Hortifrúti'],['merc','Mercearia e temperos'],['emb','Embalagens e adesivos'],['limp','Limpeza e descartáveis']];
+/* contagem de estoque do dono (17/12/2026), na ordem da planilha dele */
+const SEED={cong:"Batata rústica:kg|Batata palito:kg|Batata steak:kg|Onion rings:kg|Polenta:kg|Mandioquinha:kg|Bolinho de carne:pct|Churros:pct|Dadinho de tapioca:kg|Espetinho:un|Frango caixa:cx",
+carn:"Bacon fatiado:kg|Bacon peça:kg|Bacon:kg|Calabresa:kg|Queijo parmesão:kg|Iogurte:pote|Creme de leite:un|Leite:L|Ovos:dz",
+pao:"Pão 2.0:pct|Pão 1.0:pct|Gelo:sc",
+molh:"Maionese verde:kg|Molho cheddar:kg|Maionese pesto:kg|Pepper jelly:kg|Mustard honey:kg|4 queijos:kg|Maionese defumada:kg|Ketchup:kg|Mostarda:kg|Maionese:kg|Barbecue:kg|Pimenta caseira:L|Maionese de bacon:kg|Cheddar bisnaga:un|4 queijos bisnaga:un",
+hort:"Alface:un|Tomate:kg",
+merc:"Sucrilhos:pct|Óleo de algodão:L|Óleo de soja:L|Trigo:kg|Sal:kg|Açúcar:kg|Doce de leite:kg|Alho triturado:pote|Caldo de galinha:pct|Doritos:pct|Cebola frita:kg|Café:pct|Pimenta calabresa:pct|Mel:kg",
+emb:"Balde P (vermelho):pct|Balde P (preto):pct|Balde M:pct|Balde G:pct|Cachepô M:pct|Papel acoplado (lanche):pct|Craft entrega:pct|Potinho 100ml:pct|Potinho 60ml:pct|Potinho 30ml:pct|Papel da bandeja:pct|Lacre:pct|Adesivo SALAD:rolo|Adesivo OCTANE BBQ:rolo|Adesivo NITROUS:rolo|Adesivo ORING:rolo|Adesivo BACK FIRE:rolo",
+limp:"Papel toalha:pct|Saco de lixo:rolo|Qboa:un|Cheirinho:un|Perflex:pct|Detergente:un"};
+const FIXOS={'Frango caixa':[2,'cx'],'Óleo de algodão':[15,'L'],'Batata palito':[10,'kg'],'Onion rings':[5,'kg'],'Pão 2.0':[4,'pct'],'Pão 1.0':[4,'pct'],'Bacon fatiado':[2,'kg'],'Alface':[6,'un'],Tomate:[3,'kg'],Barbecue:[3,'kg'],Maionese:[3,'kg'],'Balde M':[2,'pct'],'Potinho 30ml':[4,'pct']};
+/* nomes antigos que viraram itens da lista nova */
+const ALIAS={'alface americana':'alface','polenta palito':'polenta','mini churros':'churros','bolinho de carne seca':'bolinho de carne','espetinho de provolone':'espetinho','parmesao ralado':'queijo parmesao','farinha de trigo':'trigo','cebola crispy':'cebola frita','molho quatro queijos':'4 queijos','cheddar cremoso':'molho cheddar','bacon em cubos':'bacon','balde p':'balde p (vermelho)','papel para bandeja':'papel da bandeja','gelo':'gelo'};
 const itensIni=()=>Object.entries(SEED).flatMap(([c,s])=>s.split('|').map(x=>{const[n,u]=x.split(':');return{id:norm(n).replace(/[^a-z0-9]+/g,'-'),nome:n,cat:c,un:u,atual:null,min:0,ideal:0,...(FIXOS[n]?{fixo:true,qp:FIXOS[n][0],qu:FIXOS[n][1]}:{})}}));
 /* ---------- cardápio: preços do PDF do salão (2026) ---------- */
 const MSEC=['Sanduíches','Adicionais','Frango no balde','Costelinha barbecue','Combos','Porções turbinadas','Porções','Molhos turbinados','Molhos tradicionais','Sobremesas','Bebidas'];
@@ -2177,15 +2182,15 @@ if(DEMO){
  else{
   itensIni().forEach(i=>S.itens.set(i.id,i));
   const h=3600e3,ag=Date.now();
-  for(const[i,a,m,d]of[['file-de-frango',14,15,45],['oleo-de-algodao',30,20,60],['batata-palito',18,8,25],['costelinha-suina',9,4,12],['onion-rings',3,4,10],['cheddar-fatiado',2.5,1,4],['cream-cheese',4,2,6],['pao-de-hamburguer',3,4,12],['bacon-fatiado',3,1,4],['barbecue',5,2,6],['refrigerante-lata',6,3,10],['chopp-pilsen',80,50,150]])aplica('itens',i,{atual:a,min:m,ideal:d,contEm:ag-20*h,contPor:'Cozinha'});
+  for(const[i,a,m,d]of[['frango-caixa',14,15,45],['oleo-de-algodao',30,20,60],['batata-palito',18,8,25],['bacon-peca',9,4,12],['onion-rings',3,4,10],['molho-cheddar',2.5,1,4],['4-queijos',4,2,6],['pao-2-0',3,4,12],['bacon-fatiado',3,1,4],['barbecue',5,2,6],['gelo',6,3,10],['oleo-de-soja',80,50,150]])aplica('itens',i,{atual:a,min:m,ideal:d,contEm:ag-20*h,contPor:'Cozinha'});
   const cz='Cozinha',ch='Chapa';
-  for(const[i,n,u,urg,obs,por]of[['file-de-frango',20,'kg',1,'Para sexta à noite',cz],['pao-de-hamburguer',8,'pct',0,'Brioche',ch],['alface-americana',6,'un',0,'',ch],['doritos',4,'pct',0,'',ch],['potinho-de-molho',3,'pct',0,'100 ml',cz]])S.lista.set('d-'+i,{id:'d-'+i,itemId:i,nome:S.itens.get(i).nome,cat:S.itens.get(i).cat,q:n,u,urg:!!urg,obs,por,porUid:por===cz?'cozinha':'chapa',em:ag-.6*h,mud:ag-.6*h,st:'pendente'});
-  const PR={'file-de-frango':[19.9,17.8],'oleo-de-algodao':[9.8,10.6],'batata-palito':[13.5,12.9],'costelinha-suina':[29.9],'onion-rings':[24],'cheddar-fatiado':[46,42],'cream-cheese':[32],'pao-de-hamburguer':[11.5],'bacon-fatiado':[38],barbecue:[16],'refrigerante-lata':[36],'chopp-pilsen':[11],'alface-americana':[4.5],doritos:[14],'potinho-de-molho':[22],tomate:[7.9]};
+  for(const[i,n,u,urg,obs,por]of[['frango-caixa',20,'kg',1,'Para sexta à noite',cz],['pao-2-0',8,'pct',0,'Brioche',ch],['alface',6,'un',0,'',ch],['doritos',4,'pct',0,'',ch],['potinho-100ml',3,'pct',0,'100 ml',cz]])S.lista.set('d-'+i,{id:'d-'+i,itemId:i,nome:S.itens.get(i).nome,cat:S.itens.get(i).cat,q:n,u,urg:!!urg,obs,por,porUid:por===cz?'cozinha':'chapa',em:ag-.6*h,mud:ag-.6*h,st:'pendente'});
+  const PR={'frango-caixa':[19.9,17.8],'oleo-de-algodao':[9.8,10.6],'batata-palito':[13.5,12.9],'bacon-peca':[29.9],'onion-rings':[24],'molho-cheddar':[46,42],'4-queijos':[32],'pao-2-0':[11.5],'bacon-fatiado':[38],barbecue:[16],'gelo':[36],'oleo-de-soja':[11],'alface':[4.5],doritos:[14],'potinho-100ml':[22],tomate:[7.9]};
   for(const k in PR)S.precos.set(k,{id:k,v:PR[k][0],ant:PR[k][1]||0,em:ag-29*h});
   const C=(id,d,local,l)=>{const itens=l.map(([k,q,u])=>{const i=S.itens.get(k);return{itemId:k,nome:i.nome,cat:i.cat,q,u:u||i.un,custo:r3(q*PR[k][0])}});S.compras.set(id,{id,em:ag-d*24*h-5*h,por:'Administração',local,valor:r3(itens.reduce((a,x)=>a+x.custo,0)),itens})};
-  C('c1',1,'Avícola',[['file-de-frango',40],['costelinha-suina',10]]);C('c2',4,'Atacado',[['oleo-de-algodao',45],['batata-palito',25],['cream-cheese',6],['barbecue',6]]);C('c3',8,'Distribuidora',[['refrigerante-lata',8],['chopp-pilsen',100]]);C('c4',11,'Avícola',[['file-de-frango',35],['bacon-fatiado',4]]);C('c5',14,'Atacado',[['onion-rings',10],['cheddar-fatiado',5],['doritos',6],['potinho-de-molho',4]]);C('c6',33,'Avícola',[['file-de-frango',45]]);C('c7',38,'Atacado',[['oleo-de-algodao',45],['batata-palito',20]]);C('c8',43,'Distribuidora',[['refrigerante-lata',8]]);
-  for(const[k,uso]of[['file-de-frango',6],['oleo-de-algodao',5],['batata-palito',3.2],['costelinha-suina',1.4],['onion-rings',1.2],['cheddar-fatiado',.5],['cream-cheese',.6],['pao-de-hamburguer',1.5],['refrigerante-lata',1]])for(let d=18;d>=0;d-=3){const i=S.itens.get(k),t=ag-d*24*h-20*h,id=k+d;S.contagens.set(id,{id,em:t,desde:t-72*h,por:d%2?ch:cz,itemId:k,nome:i.nome,cat:i.cat,u:i.un,de:r3(i.atual+uso*3),para:i.atual})}
-  for(const[k,q,u]of[['tomate',3,'kg'],['alface-americana',6,'un'],['cebola-crispy',2,'kg'],['onion-rings',5,'kg'],['mel',1,'kg']]){const t=turno(Date.now());aplica('itens',k,{h:{[t]:{u,q:[q,q,q],n:4}}})}
+  C('c1',1,'Avícola',[['frango-caixa',40],['bacon-peca',10]]);C('c2',4,'Atacado',[['oleo-de-algodao',45],['batata-palito',25],['4-queijos',6],['barbecue',6]]);C('c3',8,'Distribuidora',[['gelo',8],['oleo-de-soja',100]]);C('c4',11,'Avícola',[['frango-caixa',35],['bacon-fatiado',4]]);C('c5',14,'Atacado',[['onion-rings',10],['molho-cheddar',5],['doritos',6],['potinho-100ml',4]]);C('c6',33,'Avícola',[['frango-caixa',45]]);C('c7',38,'Atacado',[['oleo-de-algodao',45],['batata-palito',20]]);C('c8',43,'Distribuidora',[['gelo',8]]);
+  for(const[k,uso]of[['frango-caixa',6],['oleo-de-algodao',5],['batata-palito',3.2],['bacon-peca',1.4],['onion-rings',1.2],['molho-cheddar',.5],['4-queijos',.6],['pao-2-0',1.5],['gelo',1]])for(let d=18;d>=0;d-=3){const i=S.itens.get(k),t=ag-d*24*h-20*h,id=k+d;S.contagens.set(id,{id,em:t,desde:t-72*h,por:d%2?ch:cz,itemId:k,nome:i.nome,cat:i.cat,u:i.un,de:r3(i.atual+uso*3),para:i.atual})}
+  for(const[k,q,u]of[['tomate',3,'kg'],['alface',6,'un'],['cebola-frita',2,'kg'],['onion-rings',5,'kg'],['mel',1,'kg']]){const t=turno(Date.now());aplica('itens',k,{h:{[t]:{u,q:[q,q,q],n:4}}})}
   S.users.set('cozinha',{id:'cozinha',nome:'Cozinha',papel:'cozinha',ativo:true});S.users.set('chapa',{id:'chapa',nome:'Chapa',papel:'cozinha',ativo:true});S.users.set('adm',{id:'adm',nome:'Administração',papel:'admin',ativo:true});S.users.set('novo',{id:'novo',nome:'Pessoa nova',papel:'cozinha',ativo:false});
   S.config.set('casa',{id:'casa',whats:''});
   S.config.set('cardapio',{id:'cardapio',...cardIni});
@@ -2220,6 +2225,16 @@ if(DEMO){
   prep=null;render();toast('Ingredientes e cardápio prontos')
  }catch(e){console.error(e);prep={erro:e.code||e.message||'desconhecido'};render()}};
  preparar=()=>semeia(true);
+ /* lista nova do dono: cria o que falta, arruma categoria e nome do que já existe, tira só o que nunca foi contado */
+ const migra=async()=>{try{const r=F.doc(db,'config','estoque');if(((await F.getDocFromServer(r)).data()?.v||0)>=2)return;
+  const ds=(await F.getDocsFromServer(F.collection(db,'itens'))).docs,novos=itensIni(),por=new Map(novos.map(i=>[norm(i.nome),i])),vis=new Set,op=[],MAP={quei:'carn',bebi:'merc'};
+  for(const d of ds){const x=d.data(),k0=norm(x.nome||''),k=por.has(k0)?k0:ALIAS[k0],n=k&&por.get(k);
+   if(n&&!vis.has(k)){vis.add(k);const up={cat:n.cat};if(x.atual==null){up.nome=n.nome;up.un=n.un}op.push(w=>w.update(d.ref,up))}
+   else if(x.atual==null&&!x.min&&!x.ideal)op.push(w=>w.delete(d.ref));
+   else if(!CAT.some(c=>c[0]===x.cat))op.push(w=>w.update(d.ref,{cat:MAP[x.cat]||'merc'}))}
+  for(const i of novos)if(!vis.has(norm(i.nome))){const{id,...o}=i;op.push(w=>w.set(F.doc(db,'itens',id),o))}
+  for(let k=0;k<op.length;k+=400){const w=F.writeBatch(db);op.slice(k,k+400).forEach(f=>f(w));await w.commit()}
+  await F.setDoc(r,{v:2,em:Date.now()});toast('Lista de estoque atualizada')}catch(e){console.error(e)}};
  T.onAuthStateChanged(au,u=>{parar.forEach(f=>f());parar=[];eu=null;visto=null;for(const k in S)if(k!=='config')S[k].clear();
   if(!u){carregando=false;return render()}
   let papel='',criando=false;
@@ -2235,7 +2250,7 @@ if(DEMO){
     if(chave){const C=n=>F.collection(db,n);
      ouve('itens',C('itens'));ouve('lista',F.query(C('lista'),F.where('st','in',['pendente','comprado'])),1);ouve('lista',F.query(C('lista'),F.where('fechEm','>',Date.now()-3*864e5)));
      parar.push(F.onSnapshot(F.doc(db,'config','cardapio'),x=>{if(x.exists())S.config.set('cardapio',x.data());render()},falha),F.onSnapshot(F.doc(db,'config','casa'),x=>{if(x.exists())S.config.set('casa',x.data());render()},falha));
-     if(chave==='admin'){semeia();ouve('users',C('users'));ouve('compras',F.query(C('compras'),F.orderBy('em','desc'),F.limit(200)));ouve('precos',C('precos'));ouve('contagens',F.query(C('contagens'),F.orderBy('em','desc'),F.limit(300)))}}}
+     if(chave==='admin'){semeia();migra();ouve('users',C('users'));ouve('compras',F.query(C('compras'),F.orderBy('em','desc'),F.limit(200)));ouve('precos',C('precos'));ouve('contagens',F.query(C('contagens'),F.orderBy('em','desc'),F.limit(300)))}}}
    render()},falha))});
  }catch(e){console.error(e);carregando=false;erro='Não foi possível conectar. Confira a internet e abra de novo.';render()}
 })()}
